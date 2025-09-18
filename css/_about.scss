@@ -1,0 +1,59 @@
+/*-------------------------------------------
+aboutページ / about.html
+-------------------------------------------*/
+@use 'setting' as s;
+/* ここから記述します。 */
+
+.about__title {
+    @include s.mainTitle;
+
+    &::before {
+        content: "";
+        width: 40px;
+        height: 1px;
+        background-color: #fff;
+        display: block;
+        margin-right: 24px;
+
+        @include s.mq(tab) {
+            width: 32px;
+            margin-right: 16px;
+        }
+    }
+}
+
+.about__wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+    margin-bottom: 120px;
+
+    @include s.mq(tab) {
+        flex-direction: column;
+        margin-bottom: 80px;
+    }
+
+    .about__item {
+        flex: 1;
+
+        .about__subTitle {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 24px;
+
+            @include s.mq(tab) {
+                font-size: 22px;
+            }
+        }
+
+        .about__text{
+            color: #fff;
+            line-height: 1.9;
+
+            &:first-of-type{
+                margin-bottom: 32px;
+            }
+        }
+    }
+}
